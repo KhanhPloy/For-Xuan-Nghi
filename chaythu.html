@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOR XUÂN NGHI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fdf8f3;
+      --sky: #eef6fb;
+      --blush: #fdf1f4;
+      --surface: #ffffff;
+      --surface-soft: #f7f9fc;
+      --ink: #1e2d3d;
+      --muted: #5d7085;
+      --navy: #3b5978;
+      --mint: #57b8a8;
+      --mint-soft: rgba(87, 184, 168, 0.16);
+      --peach: #f2a68d;
+      --peach-soft: rgba(242, 166, 141, 0.24);
+      --butter: #e7be62;
+      --butter-soft: rgba(231, 190, 98, 0.24);
+      --sky-line: #6da5d9;
+      --border: rgba(59, 89, 120, 0.14);
+      --shadow-ticket: 0 20px 44px rgba(59, 89, 120, 0.12);
+      --shadow-card: 0 10px 26px rgba(59, 89, 120, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 16px 68px;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(109, 165, 217, 0.24), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(242, 166, 141, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(87, 184, 168, 0.18), transparent 45%),
+        linear-gradient(160deg, var(--cream) 0%, var(--sky) 52%, var(--blush) 100%);
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Boarding Pass */
+    .boarding-pass {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-ticket);
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 880px) {
+      .boarding-pass {
+        grid-template-columns: 1fr 252px;
+      }
+    }
+
+    .ticket-main {
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(238, 246, 251, 0.72) 0%, rgba(255, 255, 255, 0.96) 56%, rgba(253, 241, 244, 0.72) 100%);
+    }
+
+    .ticket-stub {
+      padding: 26px 22px;
+      background: linear-gradient(180deg, #fff9ee 0%, #f4f9fc 100%);
+      border-top: 2px dashed rgba(59, 89, 120, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 880px) {
+      .ticket-stub {
+        border-top: none;
+        border-left: 2px dashed rgba(59, 89, 120, 0.22);
+      }
+    }
+
+    .ticket-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ticket-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--butter-soft);
+      border: 1px solid rgba(231, 190, 98, 0.55);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .sync-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #216e63;
+      border: 1px solid rgba(87, 184, 168, 0.42);
+    }
+
+    .sync-badge.local {
+      background: var(--peach-soft);
+      color: #8c4732;
+      border-color: rgba(242, 166, 141, 0.55);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 660px;
+    }
+
+    /* Flight Route SGN -> TX */
+    .flight-banner {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .airport {
+      text-align: center;
+      min-width: 78px;
+    }
+
+    .airport-code {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--navy);
+      letter-spacing: 0.05em;
+    }
+
+    .airport-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .flight-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flight-line-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flag-box {
+      width: 34px;
+      height: 22px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 45, 61, 0.14);
+      box-shadow: 0 2px 6px rgba(30, 45, 61, 0.14);
+      flex-shrink: 0;
+    }
+
+    .dashed-path {
+      flex: 1;
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .dashed-path::before {
+      content: "";
+      width: 100%;
+      border-top: 2px dashed var(--sky-line);
+      opacity: 0.75;
+    }
+
+    .plane-icon {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid var(--mint);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(87, 184, 168, 0.25);
+    }
+
+    .flight-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .stub-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stub-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .barcode {
+      height: 38px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--navy) 0 2px,
+        transparent 2px 5px,
+        var(--navy) 5px 6px,
+        transparent 6px 10px,
+        var(--mint) 10px 12px,
+        transparent 12px 15px
+      );
+      opacity: 0.72;
+    }
+
+    /* Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 940px) {
+      .grid {
+        grid-template-columns: 430px 1fr;
+        align-items: start;
+      }
+      .sticky-col {
+        position: sticky;
+        top: 18px;
+      }
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .panel-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+
+    .passport-field {
+      background: linear-gradient(145deg, #eef5fb 0%, #f9f4f6 100%);
+      border: 1.5px solid rgba(59, 89, 120, 0.24);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .passport-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .field { margin-bottom: 15px; }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid rgba(59, 89, 120, 0.18);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--mint);
+      box-shadow: 0 0 0 4px rgba(87, 184, 168, 0.18);
+    }
+
+    textarea.letter-editor {
+      min-height: 290px;
+      resize: vertical;
+      line-height: 1.72;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap input { padding-right: 76px; }
+
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      background: var(--sky);
+      color: var(--navy);
+      border: 1px solid rgba(59, 89, 120, 0.2);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.14s, filter 0.2s, background 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-send {
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy) 0%, #4e7ca6 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(59, 89, 120, 0.22);
+    }
+
+    .btn-send:hover { filter: brightness(1.06); }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #57b8a8 0%, #439d8f 100%);
+      color: #ffffff;
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--navy);
+      border: 1px solid rgba(59, 89, 120, 0.18);
+    }
+
+    .btn-soft:hover { background: var(--sky); }
+
+    .btn-peach {
+      background: var(--peach-soft);
+      color: #8c4732;
+      border: 1px solid rgba(242, 166, 141, 0.55);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 11px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-search { flex: 1 1 210px; }
+
+    .toolbar-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .passport-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcf8f5 100%);
+      border: 1.5px solid rgba(59, 89, 120, 0.16);
+      border-top: 6px solid var(--navy);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .passport-card.unlocked { border-top-color: var(--mint); }
+
+    .passport-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed rgba(59, 89, 120, 0.2);
+    }
+
+    .passport-emblem {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      background: var(--sky);
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .sender-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .timestamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .sealed-box {
+      background: var(--cream);
+      border: 1.5px dashed rgba(231, 190, 98, 0.85);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .sealed-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      color: #966b15;
+      margin-bottom: 6px;
+    }
+
+    .hint-pill {
+      margin-top: 10px;
+      display: inline-block;
+      background: var(--blush);
+      border: 1px solid rgba(242, 166, 141, 0.58);
+      color: #6b3b2c;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .letter-body {
+      background: #ffffff;
+      border: 1.5px solid rgba(87, 184, 168, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      max-height: 480px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--muted);
+      border: 1.5px dashed rgba(59, 89, 120, 0.22);
+      border-radius: 20px;
+      background: var(--surface-soft);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 45, 61, 0.45);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-ticket);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .modal h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-hint {
+      background: var(--blush);
+      border-left: 3px solid var(--peach);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: #6b3b2c;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 26px rgba(30, 45, 61, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="boarding-pass">
+      <div class="ticket-main">
+        <div class="ticket-top">
+          <span class="ticket-chip">Boarding Pass • Texas Edition</span>
+          <span class="sync-badge local" id="syncStatus">Đang lưu cục bộ (chưa gắn Firebase)</span>
+        </div>
+        <h1>FOR XUÂN NGHI</h1>
+        <p class="subtitle">
+          Mỗi người gửi một cuốn hộ chiếu chữ — niêm phong bằng passcode riêng kèm gợi ý nhỏ để Xuân Nghi tự mở dọc hành trình du học.
+        </p>
+
+        <div class="flight-banner" aria-label="Chuyến bay từ Sài Gòn đến Texas">
+          <div class="airport">
+            <div class="airport-code">SGN</div>
+            <div class="airport-name">Sài Gòn</div>
+          </div>
+
+          <div class="flight-track">
+            <div class="flight-line-wrap">
+              <div class="flag-box" title="Việt Nam">
+                <svg viewBox="0 0 30 20" width="100%" height="100%" aria-hidden="true">
+                  <rect width="30" height="20" fill="#da251d"/>
+                  <polygon points="15,3.5 17.6,11.4 25.5,11.4 19.1,16.1 21.6,23.8 15,19 8.4,23.8 10.9,16.1 4.5,11.4 12.4,11.4" fill="#ffff00" transform="translate(0,-1.8) scale(1,0.88)"/>
+                </svg>
+              </div>
+
+              <div class="dashed-path">
+                <div class="plane-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#2c7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.7c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flag-box" title="Hoa Kỳ">
+                <svg viewBox="0 0 30 20" width="100%" height="100%" aria-hidden="true">
+                  <rect width="30" height="20" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="30" height="1.54"/>
+                    <rect y="3.08" width="30" height="1.54"/>
+                    <rect y="6.15" width="30" height="1.54"/>
+                    <rect y="9.23" width="30" height="1.54"/>
+                    <rect y="12.31" width="30" height="1.54"/>
+                    <rect y="15.38" width="30" height="1.54"/>
+                    <rect y="18.46" width="30" height="1.54"/>
+                  </g>
+                  <rect width="13" height="10.77" fill="#3c3b6e"/>
+                </svg>
+              </div>
+            </div>
+            <div class="flight-caption">SÀI GÒN → TEXAS</div>
+          </div>
+
+          <div class="airport">
+            <div class="airport-code">TX</div>
+            <div class="airport-name">Texas, USA</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ticket-stub">
+        <div>
+          <div class="stub-label">Passenger</div>
+          <div class="stub-val">Lã Xuân Nghi</div>
+        </div>
+        <div>
+          <div class="stub-label">Passports Issued</div>
+          <div class="stub-val" id="statTotal">0 thẻ</div>
+          <div class="stub-label" style="margin-top:4px;">Unlocked: <span id="statUnlocked">0</span></div>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+      </aside>
+    </header>
+
+    <div class="grid">
+      <section class="panel sticky-col">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <h2 class="panel-heading" id="formHeading">Soạn hộ chiếu lời nhắn</h2>
+          <button type="button" class="btn btn-soft btn-sm" id="cancelEditBtn" style="display:none;">Hủy sửa</button>
+        </div>
+        <p class="panel-sub" id="formSub">Điền tên người gửi, viết thư dài và đặt passcode + gợi ý mở khóa.</p>
+
+        <form id="passportForm">
+          <input type="hidden" id="editingId" />
+
+          <div class="passport-field">
+            <div class="passport-header">
+              <span>Passport Holder</span>
+              <span>✦ SGN → TX</span>
+            </div>
+            <label for="senderName">Tên người gửi</label>
+            <input type="text" id="senderName" placeholder="VD: Thám tử K, Đồng đội..." maxlength="120" required />
+          </div>
+
+          <div class="field">
+            <label for="letterText">Văn bản cần soạn</label>
+            <textarea
+              id="letterText"
+              class="letter-editor"
+              placeholder="Viết lời nhắn, chuyện cũ, dặn dò hoặc nhật ký dài gửi sang Texas..."
+              maxlength="300000"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="passcodeInput">Passcode khóa thẻ (chữ hoặc số tùy ý)</label>
+            <div class="pass-wrap">
+              <input type="password" id="passcodeInput" placeholder="Đặt passcode để mở thẻ..." required />
+              <button type="button" class="toggle-pass" id="togglePassBtn">Hiện</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hintInput">Gợi ý passcode (để Xuân Nghi đoán)</label>
+            <input type="text" id="hintInput" placeholder="VD: Ngày mình đi ăn lẩu, biệt danh cũ..." maxlength="240" />
+          </div>
+
+          <button type="submit" class="btn btn-send" id="submitBtn">Niêm phong &amp; Gửi hộ chiếu</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <input type="text" id="searchInput" placeholder="Tìm theo tên trên hộ chiếu..." />
+          </div>
+          <div class="toolbar-btns">
+            <button type="button" class="btn btn-soft btn-sm" id="syncNowBtn">Đồng bộ</button>
+            <button type="button" class="btn btn-soft btn-sm" id="lockAllBtn">Khóa tất cả</button>
+            <button type="button" class="btn btn-soft btn-sm" id="exportBtn">Xuất JSON</button>
+            <label class="btn btn-soft btn-sm" style="margin:0;">
+              Nhập JSON
+              <input type="file" id="importInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="cards" id="cardsContainer"></div>
+      </section>
+    </div>
+
+    <p class="footer-note">
+      Nội dung được mã hóa AES-256-GCM trước khi lưu. Muốn đồng bộ tự động giữa mọi máy, hãy dán URL Firebase Realtime Database vào biến <code>FIREBASE_DB_URL</code>.
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="passModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Mở khóa hộ chiếu</h3>
+      <p id="modalDesc">Nhập đúng passcode của người gửi để đọc nội dung.</p>
+      <div class="modal-hint" id="modalHint" style="display:none;"></div>
+      <div class="pass-wrap">
+        <input type="password" id="modalPassInput" placeholder="Nhập passcode..." autocomplete="off" />
+        <button type="button" class="toggle-pass" id="toggleModalPassBtn">Hiện</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft btn-sm" id="modalCancelBtn">Hủy</button>
+        <button type="button" class="btn btn-mint btn-sm" id="modalConfirmBtn">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Dán URL Firebase Realtime Database của bạn vào đây để bật đồng bộ mọi thiết bị:
+    // Ví dụ: 'https://for-xuan-nghi-default-rtdb.asia-southeast1.firebasedatabase.app'
+    const FIREBASE_DB_URL = '';
+    const FIREBASE_PATH = '/for_xuan_nghi_passports';
+    const LOCAL_KEY = 'for_xuan_nghi_passports_v2';
+
+    const form = document.getElementById('passportForm');
+    const editingIdEl = document.getElementById('editingId');
+    const senderEl = document.getElementById('senderName');
+    const textEl = document.getElementById('letterText');
+    const passEl = document.getElementById('passcodeInput');
+    const hintEl = document.getElementById('hintInput');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const formHeading = document.getElementById('formHeading');
+    const formSub = document.getElementById('formSub');
+
+    const cardsContainer = document.getElementById('cardsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const statTotal = document.getElementById('statTotal');
+    const statUnlocked = document.getElementById('statUnlocked');
+    const syncStatusEl = document.getElementById('syncStatus');
+
+    const modal = document.getElementById('passModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalHint = document.getElementById('modalHint');
+    const modalPassInput = document.getElementById('modalPassInput');
+    const toggleModalPassBtn = document.getElementById('toggleModalPassBtn');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    const toastEl = document.getElementById('toast');
+
+    let records = loadLocal();
+    const unlockedCache = new Map();
+    let pendingAction = null;
+
+    function hasCloud() {
+      return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.trim().startsWith('http'));
+    }
+
+    function setSyncBadge(text, isLocal) {
+      syncStatusEl.textContent = text;
+      syncStatusEl.classList.toggle('local', isLocal);
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function sortByTimeDesc(list) {
+      return [...list].sort((a, b) => (b.timestampMs || 0) - (a.timestampMs || 0));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? sortByTimeDesc(parsed) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(records));
+    }
+
+    function formatDisplayTime(ms) {
+      const d = new Date(ms || Date.now());
+      return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) +
+        ' • ' + d.toLocaleDateString('vi-VN');
+    }
+
+    async function cloudFetchAll() {
+      if (!hasCloud()) return;
+      const base = FIREBASE_DB_URL.replace(/\/+$/, '');
+      const res = await fetch(`${base}${FIREBASE_PATH}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('Cloud fetch failed');
+      const data = await res.json();
+      const cloudList = data && typeof data === 'object' ? Object.values(data) : [];
+      const map = new Map();
+      for (const item of records) if (item && item.id) map.set(item.id, item);
+      for (const item of cloudList) if (item && item.id) map.set(item.id, item);
+      records = sortByTimeDesc([...map.values()]);
+      saveLocal();
+      setSyncBadge('Đã đồng bộ đám mây', false);
+      renderCards();
+    }
+
+    async function cloudUpsert(record) {
+      if (!hasCloud()) return;
+      const base = FIREBASE_DB_URL.replace(/\/+$/, '');
+      await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(record.id)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+      });
+    }
+
+    async function cloudDelete(id) {
+      if (!hasCloud()) return;
+      const base = FIREBASE_DB_URL.replace(/\/+$/, '');
+      await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(id)}.json`, {
+        method: 'DELETE'
+      });
+    }
+
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+
+    function toBase64(bytes) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function fromBase64(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function deriveKey(passcode, salt) {
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw', encoder.encode(passcode), 'PBKDF2', false, ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptText(plainText, passcode) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(passcode, salt);
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv }, key, encoder.encode(plainText)
+      );
+      return {
+        salt: toBase64(salt),
+        iv: toBase64(iv),
+        cipher: toBase64(new Uint8Array(cipherBuf))
+      };
+    }
+
+    async function decryptText(payload, passcode) {
+      const salt = fromBase64(payload.salt);
+      const iv = fromBase64(payload.iv);
+      const cipher = fromBase64(payload.cipher);
+      const key = await deriveKey(passcode, salt);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv }, key, cipher
+      );
+      return decoder.decode(plainBuf);
+    }
+
+    togglePassBtn.addEventListener('click', () => {
+      const isPass = passEl.type === 'password';
+      passEl.type = isPass ? 'text' : 'password';
+      togglePassBtn.textContent = isPass ? 'Ẩn' : 'Hiện';
+    });
+
+    toggleModalPassBtn.addEventListener('click', () => {
+      const isPass = modalPassInput.type === 'password';
+      modalPassInput.type = isPass ? 'text' : 'password';
+      toggleModalPassBtn.textContent = isPass ? 'Ẩn' : 'Hiện';
+    });
+
+    function resetForm() {
+      editingIdEl.value = '';
+      form.reset();
+      formHeading.textContent = 'Soạn hộ chiếu lời nhắn';
+      formSub.textContent = 'Điền tên người gửi, viết thư dài và đặt passcode + gợi ý mở khóa.';
+      submitBtn.textContent = 'Niêm phong & Gửi hộ chiếu';
+      cancelEditBtn.style.display = 'none';
+      passEl.type = 'password';
+      togglePassBtn.textContent = 'Hiện';
+    }
+
+    cancelEditBtn.addEventListener('click', resetForm);
+
+    function openModal({ title, desc, hint, onConfirm }) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      if (hint && hint.trim()) {
+        modalHint.textContent = 'Gợi ý passcode: ' + hint.trim();
+        modalHint.style.display = 'block';
+      } else {
+        modalHint.style.display = 'none';
+      }
+      modalPassInput.type = 'password';
+      toggleModalPassBtn.textContent = 'Hiện';
+      modalPassInput.value = '';
+      pendingAction = onConfirm;
+      modal.classList.add('open');
+      setTimeout(() => modalPassInput.focus(), 50);
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      pendingAction = null;
+      modalPassInput.value = '';
+    }
+
+    modalCancelBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    async function handleModalConfirm() {
+      const pass = modalPassInput.value;
+      if (!pass) {
+        showToast('Vui lòng nhập passcode.');
+        return;
+      }
+      if (pendingAction) await pendingAction(pass);
+    }
+
+    modalConfirmBtn.addEventListener('click', handleModalConfirm);
+    modalPassInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handleModalConfirm(); }
+      else if (e.key === 'Escape') { closeModal(); }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sender = senderEl.value.trim();
+      const content = textEl.value;
+      const passcode = passEl.value;
+      const hint = hintEl.value.trim();
+      if (!sender || !content.trim() || !passcode) return;
+
+      submitBtn.disabled = true;
+      try {
+        const encrypted = await encryptText(content, passcode);
+        const nowMs = Date.now();
+        const editId = editingIdEl.value;
+        let targetRecord;
+
+        if (editId) {
+          const idx = records.findIndex(r => r.id === editId);
+          if (idx !== -1) {
+            targetRecord = {
+              ...records[idx],
+              sender,
+              hint,
+              updatedAtMs: nowMs,
+              updatedAtIso: new Date(nowMs).toISOString(),
+              crypto: encrypted
+            };
+            records[idx] = targetRecord;
+            unlockedCache.set(editId, { text: content, passcode });
+          }
+        } else {
+          const id = 'passport_' + nowMs + '_' + Math.random().toString(36).slice(2, 7);
+          targetRecord = {
+            id,
+            passportCode: 'TX-' + String(nowMs).slice(-5),
+            sender,
+            hint,
+            timestampMs: nowMs,
+            createdAtIso: new Date(nowMs).toISOString(),
+            crypto: encrypted
+          };
+          records.unshift(targetRecord);
+        }
+
+        records = sortByTimeDesc(records);
+        saveLocal();
+        if (targetRecord && hasCloud()) {
+          await cloudUpsert(targetRecord);
+        }
+
+        resetForm();
+        renderCards();
+        showToast(editId ? 'Đã cập nhật hộ chiếu.' : 'Đã gửi hộ chiếu thành công.');
+      } catch {
+        showToast('Không thể mã hóa văn bản trên trình duyệt này.');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = records.filter(r => (r.sender || '').toLowerCase().includes(q));
+
+      statTotal.textContent = `${records.length} thẻ`;
+      statUnlocked.textContent = unlockedCache.size;
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="empty-state">
+            ${records.length === 0
+              ? 'Chưa có hộ chiếu nào được gửi. Hãy là người đầu tiên viết thư cho Xuân Nghi!'
+              : 'Không tìm thấy hộ chiếu khớp với từ khóa.'}
+          </div>
+        `;
+        return;
+      }
+
+      cardsContainer.innerHTML = '';
+      for (const item of filtered) {
+        const isUnlocked = unlockedCache.has(item.id);
+        const card = document.createElement('article');
+        card.className = `passport-card ${isUnlocked ? 'unlocked' : ''}`;
+
+        const head = document.createElement('div');
+        head.className = 'passport-head';
+        head.innerHTML = `
+          <div>
+            <span class="passport-emblem">PASSPORT NO. ${escapeHtml(item.passportCode || 'TX-000')}</span>
+            <div class="sender-name">${escapeHtml(item.sender)}</div>
+          </div>
+          <div class="timestamp">
+            <div>${escapeHtml(formatDisplayTime(item.timestampMs))}</div>
+            ${item.updatedAtMs ? `<div style="margin-top:2px;">Sửa: ${escapeHtml(formatDisplayTime(item.updatedAtMs))}</div>` : ''}
+          </div>
+        `;
+
+        const body = document.createElement('div');
+        if (isUnlocked) {
+          const box = document.createElement('div');
+          box.className = 'letter-body';
+          box.textContent = unlockedCache.get(item.id).text;
+          body.appendChild(box);
+        } else {
+          body.innerHTML = `
+            <div class="sealed-box">
+              <div class="sealed-title">✦ HỘ CHIẾU ĐANG NIÊM PHONG</div>
+              <div style="font-size:0.9rem; color:var(--muted);">Nhập passcode của người gửi để mở đọc nội dung.</div>
+              ${item.hint ? `<div class="hint-pill">💡 Gợi ý: <strong>${escapeHtml(item.hint)}</strong></div>` : ''}
+            </div>
+          `;
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        if (!isUnlocked) {
+          const unlockBtn = document.createElement('button');
+          unlockBtn.className = 'btn btn-mint btn-sm';
+          unlockBtn.textContent = 'Mở khóa';
+          unlockBtn.onclick = () => {
+            openModal({
+              title: `Mở khóa hộ chiếu — ${item.sender}`,
+              desc: 'Đoán và nhập passcode để giải mã thư.',
+              hint: item.hint,
+              onConfirm: async (pass) => {
+                try {
+                  const plain = await decryptText(item.crypto, pass);
+                  unlockedCache.set(item.id, { text: plain, passcode: pass });
+                  closeModal();
+                  renderCards();
+                  showToast('Đã mở khóa hộ chiếu.');
+                } catch {
+                  showToast('Passcode chưa đúng, thử lại nhé.');
+                }
+              }
+            });
+          };
+          actions.appendChild(unlockBtn);
+        } else {
+          const lockBtn = document.createElement('button');
+          lockBtn.className = 'btn btn-soft btn-sm';
+          lockBtn.textContent = 'Khóa lại';
+          lockBtn.onclick = () => { unlockedCache.delete(item.id); renderCards(); };
+          actions.appendChild(lockBtn);
+
+          const copyBtn = document.createElement('button');
+          copyBtn.className = 'btn btn-soft btn-sm';
+          copyBtn.textContent = 'Sao chép';
+          copyBtn.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(unlockedCache.get(item.id).text);
+              showToast('Đã sao chép nội dung.');
+            } catch {
+              showToast('Không thể sao chép tự động.');
+            }
+          };
+          actions.appendChild(copyBtn);
+        }
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn btn-soft btn-sm';
+        editBtn.textContent = 'Sửa';
+        editBtn.onclick = () => {
+          const beginEdit = (plain, pass) => {
+            editingIdEl.value = item.id;
+            senderEl.value = item.sender;
+            textEl.value = plain;
+            passEl.value = pass;
+            hintEl.value = item.hint || '';
+            formHeading.textContent = `Đang sửa hộ chiếu — ${item.sender}`;
+            formSub.textContent = 'Cập nhật thư, gợi ý hoặc passcode mới rồi lưu lại.';
+            submitBtn.textContent = 'Lưu thay đổi';
+            cancelEditBtn.style.display = 'inline-flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+          if (unlockedCache.has(item.id)) {
+            const cached = unlockedCache.get(item.id);
+            beginEdit(cached.text, cached.passcode);
+          } else {
+            openModal({
+              title: `Xác thực sửa — ${item.sender}`,
+              desc: 'Nhập passcode hiện tại trước khi chỉnh sửa.',
+              hint: item.hint,
+              onConfirm: async (pass) => {
+                try {
+                  const plain = await decryptText(item.crypto, pass);
+                  unlockedCache.set(item.id, { text: plain, passcode: pass });
+                  closeModal();
+                  renderCards();
+                  beginEdit(plain, pass);
+                } catch {
+                  showToast('Sai passcode.');
+                }
+              }
+            });
+          }
+        };
+        actions.appendChild(editBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn btn-peach btn-sm';
+        delBtn.textContent = 'Xóa';
+        delBtn.onclick = () => {
+          openModal({
+            title: `Xóa hộ chiếu — ${item.sender}`,
+            desc: 'Nhập đúng passcode để xác nhận xóa.',
+            hint: item.hint,
+            onConfirm: async (pass) => {
+              try {
+                await decryptText(item.crypto, pass);
+                records = records.filter(r => r.id !== item.id);
+                unlockedCache.delete(item.id);
+                saveLocal();
+                if (hasCloud()) await cloudDelete(item.id);
+                closeModal();
+                renderCards();
+                showToast('Đã xóa hộ chiếu.');
+              } catch {
+                showToast('Sai passcode — không thể xóa.');
+              }
+            }
+          });
+        };
+        actions.appendChild(delBtn);
+
+        card.append(head, body, actions);
+        cardsContainer.appendChild(card);
+      }
+    }
+
+    searchInput.addEventListener('input', renderCards);
+
+    document.getElementById('lockAllBtn').addEventListener('click', () => {
+      unlockedCache.clear();
+      renderCards();
+      showToast('Đã khóa lại toàn bộ hộ chiếu.');
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      if (!hasCloud()) {
+        showToast('Chưa gắn FIREBASE_DB_URL nên đang dùng dữ liệu máy này.');
+        return;
+      }
+      try {
+        await cloudFetchAll();
+        showToast('Đã đồng bộ danh sách mới nhất.');
+      } catch {
+        showToast('Lỗi đồng bộ đám mây.');
+      }
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'for-xuan-nghi-passports.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file JSON mã hóa.');
+    });
+
+    document.getElementById('importInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data)) throw new Error('Invalid');
+        const map = new Map(records.map(r => [r.id, r]));
+        let added = 0;
+        for (const row of data) {
+          if (row && row.id && row.sender && row.crypto && !map.has(row.id)) {
+            map.set(row.id, row);
+            added++;
+            if (hasCloud()) await cloudUpsert(row);
+          }
+        }
+        records = sortByTimeDesc([...map.values()]);
+        saveLocal();
+        renderCards();
+        showToast(`Đã nhập thêm ${added} hộ chiếu.`);
+      } catch {
+        showToast('File JSON không hợp lệ.');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    renderCards();
+    if (hasCloud()) {
+      setSyncBadge('Đang đồng bộ...', false);
+      cloudFetchAll().catch(() => setSyncBadge('Lỗi kết nối đám mây', true));
+      setInterval(() => {
+        cloudFetchAll().catch(() => {});
+      }, 15000);
+    }
+  </script>
+</body>
+</html>
