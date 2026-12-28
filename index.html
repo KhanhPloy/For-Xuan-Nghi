@@ -664,7 +664,7 @@
       <div class="ticket-main">
         <div class="ticket-top">
           <span class="ticket-chip">Boarding Pass • Texas Edition</span>
-          <span class="sync-badge local" id="syncStatus">Đang lưu cục bộ (chưa gắn Firebase)</span>
+          <span class="sync-badge" id="syncStatus">Đang đồng bộ đám mây...</span>
         </div>
         <h1>FOR XUÂN NGHI</h1>
         <p class="subtitle">
@@ -803,7 +803,7 @@
     </div>
 
     <p class="footer-note">
-      Nội dung được mã hóa AES-256-GCM trước khi lưu. Muốn đồng bộ tự động giữa mọi máy, hãy dán URL Firebase Realtime Database vào biến <code>FIREBASE_DB_URL</code>.
+      Nội dung được mã hóa AES-256-GCM trước khi lưu và đồng bộ qua Firebase Realtime Database.
     </p>
   </div>
 
@@ -826,9 +826,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Dán URL Firebase Realtime Database của bạn vào đây để bật đồng bộ mọi thiết bị:
-    // Ví dụ: 'https://for-xuan-nghi-default-rtdb.asia-southeast1.firebasedatabase.app'
-    const FIREBASE_DB_URL = '';
+    // URL Firebase Realtime Database của bạn (đã gắn sẵn)
+    const FIREBASE_DB_URL = 'https://for-xuan-nghi-default-rtdb.firebaseio.com';
     const FIREBASE_PATH = '/for_xuan_nghi_passports';
     const LOCAL_KEY = 'for_xuan_nghi_passports_v2';
 
@@ -923,19 +922,21 @@
     async function cloudUpsert(record) {
       if (!hasCloud()) return;
       const base = FIREBASE_DB_URL.replace(/\/+$/, '');
-      await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(record.id)}.json`, {
+      const res = await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(record.id)}.json`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(record)
       });
+      if (!res.ok) throw new Error('Cloud upsert failed');
     }
 
     async function cloudDelete(id) {
       if (!hasCloud()) return;
       const base = FIREBASE_DB_URL.replace(/\/+$/, '');
-      await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(id)}.json`, {
+      const res = await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(id)}.json`, {
         method: 'DELETE'
       });
+      if (!res.ok) throw new Error('Cloud delete failed');
     }
 
     const encoder = new TextEncoder();
@@ -1107,7 +1108,16 @@
         records = sortByTimeDesc(records);
         saveLocal();
         if (targetRecord && hasCloud()) {
-          await cloudUpsert(targetRecord);
+          try {
+            await cloudUpsert(targetRecord);
+            setSyncBadge('Đã đồng bộ đám mây', false);
+          } catch {
+            setSyncBadge('Lỗi gửi lên đám mây', true);
+            showToast('Đã lưu cục bộ, nhưng chưa đẩy được lên Firebase.');
+            resetForm();
+            renderCards();
+            return;
+          }
         }
 
         resetForm();
