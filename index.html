@@ -9,25 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cream: #fdf8f3;
-      --sky: #eef6fb;
-      --blush: #fdf1f4;
-      --surface: #ffffff;
-      --surface-soft: #f7f9fc;
-      --ink: #1e2d3d;
-      --muted: #5d7085;
-      --navy: #3b5978;
-      --mint: #57b8a8;
-      --mint-soft: rgba(87, 184, 168, 0.16);
-      --peach: #f2a68d;
-      --peach-soft: rgba(242, 166, 141, 0.24);
-      --butter: #e7be62;
-      --butter-soft: rgba(231, 190, 98, 0.24);
-      --sky-line: #6da5d9;
-      --border: rgba(59, 89, 120, 0.14);
-      --shadow-ticket: 0 20px 44px rgba(59, 89, 120, 0.12);
-      --shadow-card: 0 10px 26px rgba(59, 89, 120, 0.08);
-      --radius: 22px;
+      --paper-bg: #faf3e8;
+      --paper-card: #fffdf9;
+      --sky: #e7f1f7;
+      --blush: #fae9ec;
+      --mint-pastel: #d9f0ea;
+      --butter-pastel: #f9efc9;
+      --ink: #2b3440;
+      --muted: #667380;
+      --navy: #3a5673;
+      --mint: #4ea899;
+      --peach: #e5937b;
+      --shadow-soft: 0 12px 28px rgba(74, 58, 42, 0.1);
+      --shadow-book: 0 18px 40px rgba(74, 58, 42, 0.16);
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,58 +31,77 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       color: var(--ink);
       min-height: 100vh;
-      padding: 24px 16px 68px;
+      padding: 26px 14px 72px;
       line-height: 1.65;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(109, 165, 217, 0.24), transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(242, 166, 141, 0.24), transparent 38%),
-        radial-gradient(circle at 50% 96%, rgba(87, 184, 168, 0.18), transparent 45%),
-        linear-gradient(160deg, var(--cream) 0%, var(--sky) 52%, var(--blush) 100%);
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(130, 108, 85, 0.16) 1px, transparent 1px),
+        linear-gradient(160deg, rgba(231, 241, 247, 0.55) 0%, rgba(250, 243, 232, 0.85) 55%, rgba(250, 233, 236, 0.55) 100%);
+      background-size: 22px 22px, 100% 100%;
     }
 
-    .app {
-      max-width: 1100px;
-      margin: 0 auto;
+    .app { max-width: 1120px; margin: 0 auto; }
+
+    .washi {
+      position: absolute;
+      height: 22px;
+      width: 96px;
+      opacity: 0.78;
+      border-radius: 2px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .washi-peach {
+      background: repeating-linear-gradient(45deg, rgba(242,166,141,0.72), rgba(242,166,141,0.72) 8px, rgba(255,224,214,0.78) 8px, rgba(255,224,214,0.78) 16px);
+    }
+    .washi-mint {
+      background: repeating-linear-gradient(-45deg, rgba(131,203,190,0.72), rgba(131,203,190,0.72) 8px, rgba(217,240,234,0.82) 8px, rgba(217,240,234,0.82) 16px);
+    }
+    .washi-sky {
+      background: repeating-linear-gradient(90deg, rgba(145,188,224,0.68), rgba(145,188,224,0.68) 6px, rgba(231,241,247,0.85) 6px, rgba(231,241,247,0.85) 12px);
     }
 
-    /* Boarding Pass */
     .boarding-pass {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr;
-      background: var(--surface);
-      border-radius: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: var(--shadow-ticket);
-      overflow: hidden;
-      margin-bottom: 26px;
+      background: var(--paper-card);
+      border-radius: 26px;
+      border: 1.5px solid rgba(120, 96, 72, 0.16);
+      box-shadow: var(--shadow-book);
+      overflow: visible;
+      margin-bottom: 30px;
     }
+    .boarding-pass .washi-top-left { top: -11px; left: 28px; transform: rotate(-4deg); }
+    .boarding-pass .washi-top-right { top: -10px; right: 34px; transform: rotate(5deg); }
 
     @media (min-width: 880px) {
-      .boarding-pass {
-        grid-template-columns: 1fr 252px;
-      }
+      .boarding-pass { grid-template-columns: 1fr 252px; }
     }
 
     .ticket-main {
-      padding: 28px;
-      background:
-        linear-gradient(135deg, rgba(238, 246, 251, 0.72) 0%, rgba(255, 255, 255, 0.96) 56%, rgba(253, 241, 244, 0.72) 100%);
+      padding: 30px 28px 26px;
+      border-radius: 26px 26px 0 0;
+      background: linear-gradient(135deg, rgba(231, 241, 247, 0.55) 0%, rgba(255, 253, 249, 0.96) 56%, rgba(250, 233, 236, 0.55) 100%);
     }
+    @media (min-width: 880px) { .ticket-main { border-radius: 26px 0 0 26px; } }
 
     .ticket-stub {
       padding: 26px 22px;
-      background: linear-gradient(180deg, #fff9ee 0%, #f4f9fc 100%);
-      border-top: 2px dashed rgba(59, 89, 120, 0.22);
+      border-radius: 0 0 26px 26px;
+      background: linear-gradient(180deg, #fff8e7 0%, #f1f7fa 100%);
+      border-top: 2px dashed rgba(58, 86, 115, 0.25);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
     }
-
     @media (min-width: 880px) {
       .ticket-stub {
         border-top: none;
-        border-left: 2px dashed rgba(59, 89, 120, 0.22);
+        border-left: 2px dashed rgba(58, 86, 115, 0.25);
+        border-radius: 0 26px 26px 0;
       }
     }
 
@@ -106,8 +120,8 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--navy);
-      background: var(--butter-soft);
-      border: 1px solid rgba(231, 190, 98, 0.55);
+      background: var(--butter-pastel);
+      border: 1px dashed rgba(201, 162, 75, 0.65);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -117,559 +131,363 @@
       font-size: 11px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: var(--mint-soft);
-      color: #216e63;
-      border: 1px solid rgba(87, 184, 168, 0.42);
+      background: var(--mint-pastel);
+      color: #206358;
+      border: 1px solid rgba(78, 168, 153, 0.42);
     }
-
     .sync-badge.local {
-      background: var(--peach-soft);
+      background: var(--blush);
       color: #8c4732;
-      border-color: rgba(242, 166, 141, 0.55);
+      border-color: rgba(229, 147, 123, 0.55);
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      line-height: 1.05;
+      font-size: clamp(2.3rem, 5.2vw, 3.5rem);
+      line-height: 1.04;
       color: var(--navy);
       letter-spacing: 0.02em;
       margin-bottom: 8px;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.96rem;
-      max-width: 660px;
-    }
+    .subtitle { color: var(--muted); font-size: 0.96rem; max-width: 660px; }
 
-    /* Flight Route SGN -> TX */
     .flight-banner {
       margin-top: 20px;
-      padding: 16px 20px;
-      border-radius: 20px;
+      padding: 15px 18px;
+      border-radius: 18px;
       background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border);
+      border: 1.5px dashed rgba(58, 86, 115, 0.22);
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .airport {
-      text-align: center;
-      min-width: 78px;
-    }
-
+    .airport { text-align: center; min-width: 74px; }
     .airport-code {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
       font-size: 2rem;
       line-height: 1;
       color: var(--navy);
-      letter-spacing: 0.05em;
     }
+    .airport-name { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
-    .airport-name {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 3px;
-    }
-
-    .flight-track {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .flight-line-wrap {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .flight-track { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .flight-line-wrap { width: 100%; display: flex; align-items: center; gap: 8px; }
     .flag-box {
-      width: 34px;
-      height: 22px;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid rgba(30, 45, 61, 0.14);
-      box-shadow: 0 2px 6px rgba(30, 45, 61, 0.14);
+      width: 34px; height: 22px; border-radius: 4px; overflow: hidden;
+      border: 1px solid rgba(30, 45, 61, 0.16);
+      box-shadow: 0 2px 6px rgba(30, 45, 61, 0.12);
       flex-shrink: 0;
     }
-
-    .dashed-path {
-      flex: 1;
-      position: relative;
-      height: 28px;
-      display: flex;
-      align-items: center;
-    }
-
-    .dashed-path::before {
-      content: "";
-      width: 100%;
-      border-top: 2px dashed var(--sky-line);
-      opacity: 0.75;
-    }
-
+    .dashed-path { flex: 1; position: relative; height: 28px; display: flex; align-items: center; }
+    .dashed-path::before { content: ""; width: 100%; border-top: 2px dashed #6da5d9; opacity: 0.8; }
     .plane-icon {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1.5px solid var(--mint);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(87, 184, 168, 0.25);
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 32px; height: 32px; border-radius: 50%; background: #fff;
+      border: 1.5px solid var(--mint); display: grid; place-items: center;
+      box-shadow: 0 4px 10px rgba(78, 168, 153, 0.25);
     }
+    .flight-caption { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; }
 
-    .flight-caption {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-
-    .stub-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .stub-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.15;
-    }
-
+    .stub-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+    .stub-val { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.55rem; font-weight: 700; color: var(--navy); line-height: 1.15; }
     .barcode {
-      height: 38px;
-      border-radius: 8px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--navy) 0 2px,
-        transparent 2px 5px,
-        var(--navy) 5px 6px,
-        transparent 6px 10px,
-        var(--mint) 10px 12px,
-        transparent 12px 15px
-      );
-      opacity: 0.72;
+      height: 36px; border-radius: 6px;
+      background: repeating-linear-gradient(90deg, var(--navy) 0 2px, transparent 2px 5px, var(--navy) 5px 6px, transparent 6px 10px, var(--mint) 10px 12px, transparent 12px 15px);
+      opacity: 0.7;
     }
 
-    /* Layout */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 940px) {
-      .grid {
-        grid-template-columns: 430px 1fr;
-        align-items: start;
-      }
-      .sticky-col {
-        position: sticky;
-        top: 18px;
-      }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: 400px 1fr; align-items: start; }
+      .sticky-col { position: sticky; top: 18px; }
     }
 
     .panel {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px solid rgba(120, 96, 72, 0.15);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
     }
 
-    .panel-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.15;
-    }
-
-    .panel-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 4px;
-      margin-bottom: 18px;
-    }
+    .panel-heading { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.75rem; font-weight: 700; color: var(--navy); line-height: 1.12; }
+    .panel-sub { color: var(--muted); font-size: 0.87rem; margin-top: 4px; margin-bottom: 18px; }
 
     .passport-field {
-      background: linear-gradient(145deg, #eef5fb 0%, #f9f4f6 100%);
-      border: 1.5px solid rgba(59, 89, 120, 0.24);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      background: linear-gradient(145deg, #eef5fb 0%, #fbf0f2 100%);
+      border: 1.5px solid rgba(58, 86, 115, 0.24);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 15px;
     }
 
     .passport-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--navy);
-      text-transform: uppercase;
+      display: flex; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em;
+      color: var(--navy); text-transform: uppercase; margin-bottom: 7px;
     }
 
-    .field { margin-bottom: 15px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
 
-    label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    textarea {
+    input[type="text"], input[type="password"], textarea {
       width: 100%;
       background: #ffffff;
       color: var(--ink);
-      border: 1.5px solid rgba(59, 89, 120, 0.18);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border: 1.5px solid rgba(58, 86, 115, 0.2);
+      border-radius: 12px;
+      padding: 11px 13px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
+    input:focus, textarea:focus { border-color: var(--mint); box-shadow: 0 0 0 4px rgba(78, 168, 153, 0.16); }
 
-    input:focus,
-    textarea:focus {
-      border-color: var(--mint);
-      box-shadow: 0 0 0 4px rgba(87, 184, 168, 0.18);
-    }
-
+    /* Căn khớp chính xác chữ với dòng kẻ 28px */
     textarea.letter-editor {
-      min-height: 290px;
+      min-height: 224px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      line-height: 28px;
       resize: vertical;
-      line-height: 1.72;
+      background-color: #ffffff;
+      background-image: linear-gradient(to bottom, transparent 27px, rgba(58, 86, 115, 0.11) 27px, rgba(58, 86, 115, 0.11) 28px);
+      background-size: 100% 28px;
+      background-position: 0 12px;
+      background-attachment: local;
     }
 
-    .pass-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .pass-wrap input { padding-right: 76px; }
-
-    .toggle-pass {
-      position: absolute;
-      right: 8px;
-      background: var(--sky);
-      color: var(--navy);
-      border: 1px solid rgba(59, 89, 120, 0.2);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .photo-drop {
+      border: 1.5px dashed rgba(78, 168, 153, 0.55);
+      background: rgba(217, 240, 234, 0.26);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
       cursor: pointer;
+      transition: background 0.2s;
+    }
+    .photo-drop:hover { background: rgba(217, 240, 234, 0.45); }
+    .photo-drop span { display: block; font-size: 0.86rem; font-weight: 600; color: #206358; }
+    .photo-drop small { color: var(--muted); font-size: 0.77rem; }
+
+    .preview-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .preview-item {
+      position: relative; width: 78px; height: 78px; padding: 4px 4px 12px;
+      background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08); transform: rotate(-2deg);
+    }
+    .preview-item:nth-child(even) { transform: rotate(2.5deg); }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; display: block; }
+    .preview-remove {
+      position: absolute; top: -7px; right: -7px; width: 20px; height: 20px;
+      border-radius: 50%; border: none; background: var(--peach); color: #fff;
+      font-weight: 700; font-size: 12px; cursor: pointer; display: grid; place-items: center;
+    }
+
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 74px; }
+    .toggle-pass {
+      position: absolute; right: 7px; background: var(--sky); color: var(--navy);
+      border: 1px solid rgba(58, 86, 115, 0.2); border-radius: 9px;
+      padding: 5px 10px; font-size: 0.77rem; font-weight: 600; cursor: pointer;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 12px; padding: 11px 15px; font-family: inherit;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer;
       transition: transform 0.14s, filter 0.2s, background 0.2s;
     }
-
     .btn:active { transform: scale(0.98); }
-
-    .btn-send {
-      width: 100%;
-      background: linear-gradient(135deg, var(--navy) 0%, #4e7ca6 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 20px rgba(59, 89, 120, 0.22);
-    }
-
-    .btn-send:hover { filter: brightness(1.06); }
-
-    .btn-mint {
-      background: linear-gradient(135deg, #57b8a8 0%, #439d8f 100%);
-      color: #ffffff;
-    }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--navy);
-      border: 1px solid rgba(59, 89, 120, 0.18);
-    }
-
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-send { width: 100%; background: linear-gradient(135deg, var(--navy) 0%, #527fa8 100%); color: #fff; box-shadow: 0 8px 18px rgba(58, 86, 115, 0.22); }
+    .btn-mint { background: linear-gradient(135deg, #4ea899 0%, #3d8e80 100%); color: #fff; }
+    .btn-soft { background: #f5f2ed; color: var(--navy); border: 1px solid rgba(58, 86, 115, 0.18); }
     .btn-soft:hover { background: var(--sky); }
+    .btn-peach { background: rgba(229, 147, 123, 0.2); color: #8c4430; border: 1px solid rgba(229, 147, 123, 0.5); }
+    .btn-sm { padding: 7px 12px; font-size: 0.81rem; border-radius: 10px; }
 
-    .btn-peach {
-      background: var(--peach-soft);
-      color: #8c4732;
-      border: 1px solid rgba(242, 166, 141, 0.55);
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .toolbar-search { flex: 1 1 200px; }
+    .toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      border-radius: 11px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .toolbar-search { flex: 1 1 210px; }
-
-    .toolbar-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 24px; }
 
     .passport-card {
-      background: linear-gradient(180deg, #ffffff 0%, #fcf8f5 100%);
-      border: 1.5px solid rgba(59, 89, 120, 0.16);
+      position: relative;
+      background: linear-gradient(180deg, #fffdf9 0%, #f8f2e8 100%);
+      border: 1.5px solid rgba(120, 96, 72, 0.22);
       border-top: 6px solid var(--navy);
-      border-radius: 22px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow-card);
+      border-radius: 20px;
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-soft);
     }
-
-    .passport-card.unlocked { border-top-color: var(--mint); }
+    .passport-card .card-tape { top: -10px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); }
+    .passport-card.unlocked { border-top: 6px solid var(--mint); background: transparent; border-color: transparent; box-shadow: none; padding: 0; }
 
     .passport-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1.5px dashed rgba(59, 89, 120, 0.2);
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px dashed rgba(58, 86, 115, 0.22);
     }
-
     .passport-emblem {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      color: var(--navy);
-      background: var(--sky);
-      padding: 3px 9px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 5px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em;
+      color: var(--navy); background: var(--sky); padding: 3px 9px; border-radius: 999px;
+      display: inline-block; margin-bottom: 4px;
+    }
+    .sender-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.75rem; font-weight: 700; color: var(--navy); line-height: 1.08; }
+    .timestamp { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); text-align: right; }
+
+    .sealed-box { background: #fff8ec; border: 1.5px dashed rgba(201, 162, 75, 0.75); border-radius: 14px; padding: 15px; }
+    .sealed-title { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; color: #8f6512; margin-bottom: 5px; }
+    .hint-pill { margin-top: 9px; display: inline-block; background: var(--blush); border: 1px solid rgba(229, 147, 123, 0.55); color: #6b3b2c; border-radius: 10px; padding: 7px 11px; font-size: 0.87rem; }
+
+    .scrapbook-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: #fffdf8;
+      border-radius: 18px;
+      border: 1.5px solid rgba(120, 96, 72, 0.25);
+      box-shadow: var(--shadow-book);
+      overflow: hidden;
+    }
+    @media (min-width: 720px) {
+      .scrapbook-spread { grid-template-columns: 1fr 1fr; }
+      .scrapbook-spread::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 24px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, transparent, rgba(84, 64, 45, 0.12), rgba(84, 64, 45, 0.04), transparent);
+        pointer-events: none; z-index: 3;
+      }
     }
 
-    .sender-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.1;
+    .book-page { padding: 22px 20px 18px; position: relative; }
+    .book-left {
+      background-color: #fbf5ea;
+      background-image: radial-gradient(rgba(140, 118, 92, 0.2) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-bottom: 1.5px dashed rgba(120, 96, 72, 0.25);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .book-left { border-bottom: none; border-right: 1px solid rgba(120, 96, 72, 0.14); }
     }
 
-    .timestamp {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--muted);
-      text-align: right;
+    .book-right {
+      background-color: #fffdf9;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
 
-    .sealed-box {
-      background: var(--cream);
-      border: 1.5px dashed rgba(231, 190, 98, 0.85);
-      border-radius: 16px;
-      padding: 16px;
+    .stamp-circle {
+      position: absolute; top: 14px; right: 16px; width: 64px; height: 64px; border-radius: 50%;
+      border: 2px dashed rgba(201, 162, 75, 0.65); color: rgba(166, 125, 36, 0.85);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.06em;
+      transform: rotate(12deg); pointer-events: none; text-align: center; line-height: 1.25;
     }
 
-    .sealed-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      color: #966b15;
-      margin-bottom: 6px;
+    .polaroid-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 14px; margin-top: 6px; }
+    .polaroid {
+      position: relative; background: #ffffff; padding: 8px 8px 22px; border-radius: 4px;
+      box-shadow: 0 8px 18px rgba(66, 48, 30, 0.14); border: 1px solid rgba(0, 0, 0, 0.06);
+      transform: rotate(-2deg); transition: transform 0.2s;
+    }
+    .polaroid:nth-child(even) { transform: rotate(2.4deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 4; }
+    .polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; display: block; cursor: zoom-in; }
+    .polaroid .washi { width: 58px; height: 15px; top: -8px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+
+    .no-photo-box {
+      border: 1.5px dashed rgba(120, 96, 72, 0.28); border-radius: 12px; padding: 20px 14px;
+      text-align: center; color: var(--muted); font-size: 0.86rem; font-style: italic;
+      background: rgba(255, 255, 255, 0.55); margin-top: 8px;
     }
 
-    .hint-pill {
-      margin-top: 10px;
-      display: inline-block;
-      background: var(--blush);
-      border: 1px solid rgba(242, 166, 141, 0.58);
-      color: #6b3b2c;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-    }
-
-    .letter-body {
-      background: #ffffff;
-      border: 1.5px solid rgba(87, 184, 168, 0.35);
-      border-radius: 16px;
-      padding: 18px;
-      max-height: 480px;
-      overflow-y: auto;
+    /* Trang giấy phải căn đều từng dòng 28px */
+    .letter-page-frame {
+      min-height: 308px;
+      padding: 6px 8px 6px 2px;
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 0.97rem;
-      line-height: 1.75;
+      font-size: 0.96rem;
+      line-height: 28px;
       color: var(--ink);
+      background-image: linear-gradient(to bottom, transparent 27px, rgba(92, 128, 160, 0.18) 27px, rgba(92, 128, 160, 0.18) 28px);
+      background-size: 100% 28px;
+      background-position: 0 6px;
     }
 
-    .card-actions {
+    .page-nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(120, 96, 72, 0.22);
     }
+
+    .page-indicator {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--navy);
+      background: var(--butter-pastel);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed rgba(120, 96, 72, 0.2); }
 
     .empty-state {
-      text-align: center;
-      padding: 46px 20px;
-      color: var(--muted);
-      border: 1.5px dashed rgba(59, 89, 120, 0.22);
-      border-radius: 20px;
-      background: var(--surface-soft);
+      text-align: center; padding: 46px 20px; color: var(--muted);
+      border: 1.5px dashed rgba(58, 86, 115, 0.25); border-radius: 18px; background: rgba(255, 255, 255, 0.65);
     }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 45, 61, 0.45);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(38, 45, 56, 0.48); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
-
     .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; background: #fffdf9; border-radius: 22px; padding: 26px; box-shadow: var(--shadow-book); border: 1.5px solid rgba(120, 96, 72, 0.18); }
+    .modal h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.65rem; color: var(--navy); margin-bottom: 4px; }
+    .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .modal-hint { background: var(--blush); border-left: 3px solid var(--peach); padding: 9px 12px; border-radius: 10px; font-size: 0.86rem; color: #6b3b2c; margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: var(--shadow-ticket);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-    }
-
-    .modal h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.65rem;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .modal p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    .modal-hint {
-      background: var(--blush);
-      border-left: 3px solid var(--peach);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      color: #6b3b2c;
-      margin-bottom: 14px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 14px;
-    }
+    .lightbox-img { max-width: 92vw; max-height: 86vh; border-radius: 8px; border: 8px solid #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
 
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--navy);
-      color: #ffffff;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      box-shadow: 0 12px 26px rgba(30, 45, 61, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s, transform 0.25s;
-      z-index: 90;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--navy); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.88rem;
+      box-shadow: 0 12px 26px rgba(30, 45, 61, 0.25); opacity: 0; pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s; z-index: 90;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .footer-note {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .footer-note { margin-top: 28px; text-align: center; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="boarding-pass">
+      <div class="washi washi-peach washi-top-left" aria-hidden="true"></div>
+      <div class="washi washi-mint washi-top-right" aria-hidden="true"></div>
+
       <div class="ticket-main">
         <div class="ticket-top">
-          <span class="ticket-chip">Boarding Pass • Texas Edition</span>
+          <span class="ticket-chip">Scrapbook • Boarding Pass</span>
           <span class="sync-badge" id="syncStatus">Đang đồng bộ đám mây...</span>
         </div>
         <h1>FOR XUÂN NGHI</h1>
         <p class="subtitle">
-         Từ Hội đồng Thám tử Điên gửi cho Xuân Nghi a.k.a Chim.
-         Đừng quên tụi tui nha ^^.
+          Mỗi hộ chiếu khi mở khóa sẽ bung ra thành một trang scrapbook gập đôi — lật được qua lại nhiều trang chữ, kèm ảnh kỷ niệm dán băng dính.
         </p>
 
         <div class="flight-banner" aria-label="Chuyến bay từ Sài Gòn đến Texas">
@@ -686,7 +504,6 @@
                   <polygon points="15,3.5 17.6,11.4 25.5,11.4 19.1,16.1 21.6,23.8 15,19 8.4,23.8 10.9,16.1 4.5,11.4 12.4,11.4" fill="#ffff00" transform="translate(0,-1.8) scale(1,0.88)"/>
                 </svg>
               </div>
-
               <div class="dashed-path">
                 <div class="plane-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#2c7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -694,7 +511,6 @@
                   </svg>
                 </div>
               </div>
-
               <div class="flag-box" title="Hoa Kỳ">
                 <svg viewBox="0 0 30 20" width="100%" height="100%" aria-hidden="true">
                   <rect width="30" height="20" fill="#ffffff"/>
@@ -738,10 +554,10 @@
     <div class="grid">
       <section class="panel sticky-col">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <h2 class="panel-heading" id="formHeading">Soạn hộ chiếu lời nhắn</h2>
+          <h2 class="panel-heading" id="formHeading">Soạn trang lưu bút</h2>
           <button type="button" class="btn btn-soft btn-sm" id="cancelEditBtn" style="display:none;">Hủy sửa</button>
         </div>
-        <p class="panel-sub" id="formSub">Điền tên người gửi, viết thư dài và đặt passcode + gợi ý mở khóa.</p>
+        <p class="panel-sub" id="formSub">Ghi tên người gửi, viết thư dài, đính kèm ảnh kỷ niệm và đặt passcode + gợi ý.</p>
 
         <form id="passportForm">
           <input type="hidden" id="editingId" />
@@ -760,16 +576,26 @@
             <textarea
               id="letterText"
               class="letter-editor"
-              placeholder="Viết lời nhắn, chuyện cũ, dặn dò hoặc nhật ký dài gửi sang Texas..."
+              placeholder="Viết lời nhắn, chuyện cũ, dặn dò gửi sang Texas..."
               maxlength="300000"
               required
             ></textarea>
           </div>
 
           <div class="field">
+            <label>Ảnh kỷ niệm dán vào trang scrapbook (tùy chọn)</label>
+            <label class="photo-drop" for="photoInput">
+              <span>📷 Bấm để chọn ảnh (tối đa 4 ảnh)</span>
+              <small>Ảnh tự thu gọn vừa khung Polaroid và mã hóa cùng lời nhắn</small>
+              <input type="file" id="photoInput" accept="image/*" multiple hidden />
+            </label>
+            <div class="preview-grid" id="photoPreview"></div>
+          </div>
+
+          <div class="field">
             <label for="passcodeInput">Passcode khóa thẻ (chữ hoặc số tùy ý)</label>
             <div class="pass-wrap">
-              <input type="password" id="passcodeInput" placeholder="Đặt passcode để mở thẻ..." required />
+              <input type="password" id="passcodeInput" placeholder="Đặt passcode để mở trang..." required />
               <button type="button" class="toggle-pass" id="togglePassBtn">Hiện</button>
             </div>
           </div>
@@ -779,7 +605,7 @@
             <input type="text" id="hintInput" placeholder="VD: Ngày mình đi ăn lẩu, biệt danh cũ..." maxlength="240" />
           </div>
 
-          <button type="submit" class="btn btn-send" id="submitBtn">Niêm phong &amp; Gửi hộ chiếu</button>
+          <button type="submit" class="btn btn-send" id="submitBtn">Niêm phong &amp; Dán vào sổ</button>
         </form>
       </section>
 
@@ -804,14 +630,14 @@
     </div>
 
     <p class="footer-note">
-      Nội dung được mã hóa AES-256-GCM trước khi lưu và đồng bộ qua Firebase Realtime Database.
+      Nội dung và ảnh kỷ niệm được mã hóa AES-256-GCM trước khi lưu &amp; đồng bộ qua Firebase Realtime Database.
     </p>
   </div>
 
   <div class="modal-backdrop" id="passModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
-      <h3 id="modalTitle">Mở khóa hộ chiếu</h3>
-      <p id="modalDesc">Nhập đúng passcode của người gửi để đọc nội dung.</p>
+      <h3 id="modalTitle">Mở trang scrapbook</h3>
+      <p id="modalDesc">Nhập đúng passcode của người gửi để mở đôi trang sổ.</p>
       <div class="modal-hint" id="modalHint" style="display:none;"></div>
       <div class="pass-wrap">
         <input type="password" id="modalPassInput" placeholder="Nhập passcode..." autocomplete="off" />
@@ -824,18 +650,25 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Ảnh kỷ niệm phóng to" />
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    // URL Firebase Realtime Database của bạn (đã gắn sẵn)
     const FIREBASE_DB_URL = 'https://for-xuan-nghi-default-rtdb.firebaseio.com';
     const FIREBASE_PATH = '/for_xuan_nghi_passports';
-    const LOCAL_KEY = 'for_xuan_nghi_passports_v2';
+    const LOCAL_KEY = 'for_xuan_nghi_scrapbook_v1';
+    const MAX_PHOTOS = 4;
+    const CHARS_PER_PAGE = 680;
 
     const form = document.getElementById('passportForm');
     const editingIdEl = document.getElementById('editingId');
     const senderEl = document.getElementById('senderName');
     const textEl = document.getElementById('letterText');
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
     const passEl = document.getElementById('passcodeInput');
     const hintEl = document.getElementById('hintInput');
     const togglePassBtn = document.getElementById('togglePassBtn');
@@ -858,10 +691,13 @@
     const toggleModalPassBtn = document.getElementById('toggleModalPassBtn');
     const modalCancelBtn = document.getElementById('modalCancelBtn');
     const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
     const toastEl = document.getElementById('toast');
 
     let records = loadLocal();
-    const unlockedCache = new Map();
+    let draftPhotos = [];
+    const unlockedCache = new Map(); // id -> { text, photos, passcode, pageIndex }
     let pendingAction = null;
 
     function hasCloud() {
@@ -889,13 +725,11 @@
         const raw = localStorage.getItem(LOCAL_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? sortByTimeDesc(parsed) : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
     function saveLocal() {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(records));
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(records)); } catch {}
     }
 
     function formatDisplayTime(ms) {
@@ -903,6 +737,92 @@
       return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) +
         ' • ' + d.toLocaleDateString('vi-VN');
     }
+
+    // Chia thư thành nhiều trang để lật qua lại trong sổ scrapbook
+    function paginateLetter(text, maxChars = CHARS_PER_PAGE) {
+      const clean = String(text || '').replace(/\r\n/g, '\n');
+      if (!clean.trim()) return [''];
+      const pages = [];
+      let cursor = 0;
+
+      while (cursor < clean.length) {
+        if (clean.length - cursor <= maxChars) {
+          pages.push(clean.slice(cursor));
+          break;
+        }
+        let cut = clean.lastIndexOf('\n', cursor + maxChars);
+        if (cut <= cursor + Math.floor(maxChars * 0.45)) {
+          cut = clean.lastIndexOf(' ', cursor + maxChars);
+        }
+        if (cut <= cursor) {
+          cut = cursor + maxChars;
+        }
+        pages.push(clean.slice(cursor, cut).trimStart());
+        cursor = cut;
+        while (clean[cursor] === '\n') cursor++;
+      }
+      return pages.length ? pages : [clean];
+    }
+
+    function compressImage(file, maxW = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxW) {
+              height = Math.round((height * maxW) / width);
+              width = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderDraftPreviews() {
+      photoPreview.innerHTML = '';
+      draftPhotos.forEach((src, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'preview-item';
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = 'Ảnh xem trước';
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'preview-remove';
+        rm.textContent = '×';
+        rm.onclick = () => { draftPhotos.splice(idx, 1); renderDraftPreviews(); };
+        wrap.append(im, rm);
+        photoPreview.appendChild(wrap);
+      });
+    }
+
+    photoInput.addEventListener('change', async (e) => {
+      const files = [...(e.target.files || [])];
+      if (!files.length) return;
+      const remain = MAX_PHOTOS - draftPhotos.length;
+      if (remain <= 0) {
+        showToast(`Mỗi trang chỉ dán tối đa ${MAX_PHOTOS} ảnh thôi nhé.`);
+        e.target.value = '';
+        return;
+      }
+      for (const file of files.slice(0, remain)) {
+        try { draftPhotos.push(await compressImage(file)); }
+        catch { showToast('Không đọc được một ảnh đã chọn.'); }
+      }
+      renderDraftPreviews();
+      e.target.value = '';
+    });
 
     async function cloudFetchAll() {
       if (!hasCloud()) return;
@@ -924,9 +844,7 @@
       if (!hasCloud()) return;
       const base = FIREBASE_DB_URL.replace(/\/+$/, '');
       const res = await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(record.id)}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record)
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record)
       });
       if (!res.ok) throw new Error('Cloud upsert failed');
     }
@@ -934,9 +852,7 @@
     async function cloudDelete(id) {
       if (!hasCloud()) return;
       const base = FIREBASE_DB_URL.replace(/\/+$/, '');
-      const res = await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(id)}.json`, {
-        method: 'DELETE'
-      });
+      const res = await fetch(`${base}${FIREBASE_PATH}/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Cloud delete failed');
     }
 
@@ -960,41 +876,35 @@
     }
 
     async function deriveKey(passcode, salt) {
-      const keyMaterial = await crypto.subtle.importKey(
-        'raw', encoder.encode(passcode), 'PBKDF2', false, ['deriveKey']
-      );
+      const keyMaterial = await crypto.subtle.importKey('raw', encoder.encode(passcode), 'PBKDF2', false, ['deriveKey']);
       return crypto.subtle.deriveKey(
         { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
-        keyMaterial,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt']
+        keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
       );
     }
 
-    async function encryptText(plainText, passcode) {
+    async function encryptPayload(obj, passcode) {
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const key = await deriveKey(passcode, salt);
-      const cipherBuf = await crypto.subtle.encrypt(
-        { name: 'AES-GCM', iv }, key, encoder.encode(plainText)
-      );
-      return {
-        salt: toBase64(salt),
-        iv: toBase64(iv),
-        cipher: toBase64(new Uint8Array(cipherBuf))
-      };
+      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(JSON.stringify(obj)));
+      return { salt: toBase64(salt), iv: toBase64(iv), cipher: toBase64(new Uint8Array(cipherBuf)) };
     }
 
-    async function decryptText(payload, passcode) {
+    async function decryptPayload(payload, passcode) {
       const salt = fromBase64(payload.salt);
       const iv = fromBase64(payload.iv);
       const cipher = fromBase64(payload.cipher);
       const key = await deriveKey(passcode, salt);
-      const plainBuf = await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv }, key, cipher
-      );
-      return decoder.decode(plainBuf);
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+      const decoded = decoder.decode(plainBuf);
+      try {
+        const parsed = JSON.parse(decoded);
+        if (parsed && typeof parsed === 'object' && typeof parsed.text === 'string') {
+          return { text: parsed.text, photos: Array.isArray(parsed.photos) ? parsed.photos : [] };
+        }
+      } catch {}
+      return { text: decoded, photos: [] };
     }
 
     togglePassBtn.addEventListener('click', () => {
@@ -1009,12 +919,16 @@
       toggleModalPassBtn.textContent = isPass ? 'Ẩn' : 'Hiện';
     });
 
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
     function resetForm() {
       editingIdEl.value = '';
       form.reset();
-      formHeading.textContent = 'Soạn hộ chiếu lời nhắn';
-      formSub.textContent = 'Điền tên người gửi, viết thư dài và đặt passcode + gợi ý mở khóa.';
-      submitBtn.textContent = 'Niêm phong & Gửi hộ chiếu';
+      draftPhotos = [];
+      renderDraftPreviews();
+      formHeading.textContent = 'Soạn trang lưu bút';
+      formSub.textContent = 'Ghi tên người gửi, viết thư dài, đính kèm ảnh kỷ niệm và đặt passcode + gợi ý.';
+      submitBtn.textContent = 'Niêm phong & Dán vào sổ';
       cancelEditBtn.style.display = 'none';
       passEl.type = 'password';
       togglePassBtn.textContent = 'Hiện';
@@ -1050,10 +964,7 @@
 
     async function handleModalConfirm() {
       const pass = modalPassInput.value;
-      if (!pass) {
-        showToast('Vui lòng nhập passcode.');
-        return;
-      }
+      if (!pass) { showToast('Vui lòng nhập passcode.'); return; }
       if (pendingAction) await pendingAction(pass);
     }
 
@@ -1072,8 +983,9 @@
       if (!sender || !content.trim() || !passcode) return;
 
       submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang niêm phong...';
       try {
-        const encrypted = await encryptText(content, passcode);
+        const encrypted = await encryptPayload({ text: content, photos: draftPhotos }, passcode);
         const nowMs = Date.now();
         const editId = editingIdEl.value;
         let targetRecord;
@@ -1082,26 +994,18 @@
           const idx = records.findIndex(r => r.id === editId);
           if (idx !== -1) {
             targetRecord = {
-              ...records[idx],
-              sender,
-              hint,
-              updatedAtMs: nowMs,
-              updatedAtIso: new Date(nowMs).toISOString(),
-              crypto: encrypted
+              ...records[idx], sender, hint, photoCount: draftPhotos.length,
+              updatedAtMs: nowMs, updatedAtIso: new Date(nowMs).toISOString(), crypto: encrypted
             };
             records[idx] = targetRecord;
-            unlockedCache.set(editId, { text: content, passcode });
+            unlockedCache.set(editId, { text: content, photos: [...draftPhotos], passcode, pageIndex: 0 });
           }
         } else {
           const id = 'passport_' + nowMs + '_' + Math.random().toString(36).slice(2, 7);
           targetRecord = {
-            id,
-            passportCode: 'TX-' + String(nowMs).slice(-5),
-            sender,
-            hint,
-            timestampMs: nowMs,
-            createdAtIso: new Date(nowMs).toISOString(),
-            crypto: encrypted
+            id, passportCode: 'TX-' + String(nowMs).slice(-5), sender, hint,
+            photoCount: draftPhotos.length, timestampMs: nowMs,
+            createdAtIso: new Date(nowMs).toISOString(), crypto: encrypted
           };
           records.unshift(targetRecord);
         }
@@ -1123,21 +1027,19 @@
 
         resetForm();
         renderCards();
-        showToast(editId ? 'Đã cập nhật hộ chiếu.' : 'Đã gửi hộ chiếu thành công.');
+        showToast(editId ? 'Đã cập nhật trang lưu bút.' : 'Đã dán trang lưu bút vào sổ.');
       } catch {
-        showToast('Không thể mã hóa văn bản trên trình duyệt này.');
+        showToast('Không thể mã hóa dữ liệu trên trình duyệt này.');
       } finally {
         submitBtn.disabled = false;
+        if (!editingIdEl.value) submitBtn.textContent = 'Niêm phong & Dán vào sổ';
       }
     });
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function renderCards() {
@@ -1151,7 +1053,7 @@
         cardsContainer.innerHTML = `
           <div class="empty-state">
             ${records.length === 0
-              ? 'Chưa có hộ chiếu nào được gửi. Hãy là người đầu tiên viết thư cho Xuân Nghi!'
+              ? 'Chưa có trang lưu bút nào. Hãy là người đầu tiên dán ảnh và viết lời nhắn cho Xuân Nghi!'
               : 'Không tìm thấy hộ chiếu khớp với từ khóa.'}
           </div>
         `;
@@ -1159,59 +1061,61 @@
       }
 
       cardsContainer.innerHTML = '';
-      for (const item of filtered) {
+      filtered.forEach((item, idx) => {
         const isUnlocked = unlockedCache.has(item.id);
+        const tapeClass = idx % 3 === 0 ? 'washi-peach' : idx % 3 === 1 ? 'washi-mint' : 'washi-sky';
+
         const card = document.createElement('article');
         card.className = `passport-card ${isUnlocked ? 'unlocked' : ''}`;
 
-        const head = document.createElement('div');
-        head.className = 'passport-head';
-        head.innerHTML = `
-          <div>
-            <span class="passport-emblem">PASSPORT NO. ${escapeHtml(item.passportCode || 'TX-000')}</span>
-            <div class="sender-name">${escapeHtml(item.sender)}</div>
-          </div>
-          <div class="timestamp">
-            <div>${escapeHtml(formatDisplayTime(item.timestampMs))}</div>
-            ${item.updatedAtMs ? `<div style="margin-top:2px;">Sửa: ${escapeHtml(formatDisplayTime(item.updatedAtMs))}</div>` : ''}
-          </div>
-        `;
+        if (!isUnlocked) {
+          const tape = document.createElement('div');
+          tape.className = `washi ${tapeClass} card-tape`;
+          card.appendChild(tape);
 
-        const body = document.createElement('div');
-        if (isUnlocked) {
-          const box = document.createElement('div');
-          box.className = 'letter-body';
-          box.textContent = unlockedCache.get(item.id).text;
-          body.appendChild(box);
-        } else {
+          const head = document.createElement('div');
+          head.className = 'passport-head';
+          head.innerHTML = `
+            <div>
+              <span class="passport-emblem">PASSPORT NO. ${escapeHtml(item.passportCode || 'TX-000')}</span>
+              <div class="sender-name">${escapeHtml(item.sender)}</div>
+            </div>
+            <div class="timestamp">
+              <div>${escapeHtml(formatDisplayTime(item.timestampMs))}</div>
+              ${item.updatedAtMs ? `<div style="margin-top:2px;">Sửa: ${escapeHtml(formatDisplayTime(item.updatedAtMs))}</div>` : ''}
+            </div>
+          `;
+
+          const body = document.createElement('div');
           body.innerHTML = `
             <div class="sealed-box">
-              <div class="sealed-title">✦ HỘ CHIẾU ĐANG NIÊM PHONG</div>
-              <div style="font-size:0.9rem; color:var(--muted);">Nhập passcode của người gửi để mở đọc nội dung.</div>
+              <div class="sealed-title">✦ TRANG SCRAPBOOK ĐANG GẬP KÍN</div>
+              <div style="font-size:0.9rem; color:var(--muted);">
+                ${item.photoCount > 0 ? `Có đính kèm ${item.photoCount} ảnh kỷ niệm bên trong. ` : ''}
+                Nhập passcode để mở đôi trang lưu bút.
+              </div>
               ${item.hint ? `<div class="hint-pill">💡 Gợi ý: <strong>${escapeHtml(item.hint)}</strong></div>` : ''}
             </div>
           `;
-        }
 
-        const actions = document.createElement('div');
-        actions.className = 'card-actions';
+          const actions = document.createElement('div');
+          actions.className = 'card-actions';
 
-        if (!isUnlocked) {
           const unlockBtn = document.createElement('button');
           unlockBtn.className = 'btn btn-mint btn-sm';
-          unlockBtn.textContent = 'Mở khóa';
+          unlockBtn.textContent = 'Mở trang sổ';
           unlockBtn.onclick = () => {
             openModal({
-              title: `Mở khóa hộ chiếu — ${item.sender}`,
-              desc: 'Đoán và nhập passcode để giải mã thư.',
+              title: `Mở khóa — ${item.sender}`,
+              desc: 'Đoán và nhập passcode để mở đôi trang lưu bút.',
               hint: item.hint,
               onConfirm: async (pass) => {
                 try {
-                  const plain = await decryptText(item.crypto, pass);
-                  unlockedCache.set(item.id, { text: plain, passcode: pass });
+                  const data = await decryptPayload(item.crypto, pass);
+                  unlockedCache.set(item.id, { ...data, passcode: pass, pageIndex: 0 });
                   closeModal();
                   renderCards();
-                  showToast('Đã mở khóa hộ chiếu.');
+                  showToast('Đã mở trang scrapbook!');
                 } catch {
                   showToast('Passcode chưa đúng, thử lại nhé.');
                 }
@@ -1219,96 +1123,175 @@
             });
           };
           actions.appendChild(unlockBtn);
+          appendCommonActions(actions, item);
+          card.append(head, body, actions);
         } else {
+          const unlocked = unlockedCache.get(item.id);
+          const pages = paginateLetter(unlocked.text);
+          const pageIdx = Math.min(Math.max(0, unlocked.pageIndex || 0), pages.length - 1);
+          unlocked.pageIndex = pageIdx;
+
+          const spread = document.createElement('div');
+          spread.className = 'scrapbook-spread';
+
+          const left = document.createElement('div');
+          left.className = 'book-page book-left';
+          left.innerHTML = `
+            <div class="stamp-circle">SGN<br>➔<br>TEXAS</div>
+            <div>
+              <span class="passport-emblem">PASSPORT NO. ${escapeHtml(item.passportCode || 'TX-000')}</span>
+              <div class="sender-name">${escapeHtml(item.sender)}</div>
+              <div class="timestamp" style="text-align:left; margin-top:4px;">
+                ${escapeHtml(formatDisplayTime(item.timestampMs))}
+              </div>
+            </div>
+          `;
+
+          if (unlocked.photos && unlocked.photos.length > 0) {
+            const stack = document.createElement('div');
+            stack.className = 'polaroid-stack';
+            unlocked.photos.forEach((src, pIdx) => {
+              const pol = document.createElement('div');
+              pol.className = 'polaroid';
+              const w = document.createElement('div');
+              w.className = `washi ${pIdx % 2 === 0 ? 'washi-peach' : 'washi-mint'}`;
+              const im = document.createElement('img');
+              im.src = src;
+              im.alt = 'Ảnh kỷ niệm';
+              im.onclick = () => { lightboxImg.src = src; lightbox.classList.add('open'); };
+              pol.append(w, im);
+              stack.appendChild(pol);
+            });
+            left.appendChild(stack);
+          } else {
+            const noPhoto = document.createElement('div');
+            noPhoto.className = 'no-photo-box';
+            noPhoto.textContent = 'Trang này chỉ có chữ, không đính kèm ảnh kỷ niệm.';
+            left.appendChild(noPhoto);
+          }
+
+          const right = document.createElement('div');
+          right.className = 'book-page book-right';
+
+          const pageFrame = document.createElement('div');
+          pageFrame.className = 'letter-page-frame';
+          pageFrame.textContent = pages[pageIdx];
+
+          const nav = document.createElement('div');
+          nav.className = 'page-nav';
+
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'btn btn-soft btn-sm';
+          prevBtn.textContent = '← Trang trước';
+          prevBtn.disabled = pageIdx === 0;
+          prevBtn.onclick = () => { unlocked.pageIndex = pageIdx - 1; renderCards(); };
+
+          const indicator = document.createElement('span');
+          indicator.className = 'page-indicator';
+          indicator.textContent = `Trang ${pageIdx + 1} / ${pages.length}`;
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn btn-soft btn-sm';
+          nextBtn.textContent = 'Trang sau →';
+          nextBtn.disabled = pageIdx >= pages.length - 1;
+          nextBtn.onclick = () => { unlocked.pageIndex = pageIdx + 1; renderCards(); };
+
+          nav.append(prevBtn, indicator, nextBtn);
+
+          const actions = document.createElement('div');
+          actions.className = 'card-actions';
+
           const lockBtn = document.createElement('button');
           lockBtn.className = 'btn btn-soft btn-sm';
-          lockBtn.textContent = 'Khóa lại';
+          lockBtn.textContent = 'Gập khóa lại';
           lockBtn.onclick = () => { unlockedCache.delete(item.id); renderCards(); };
           actions.appendChild(lockBtn);
 
           const copyBtn = document.createElement('button');
           copyBtn.className = 'btn btn-soft btn-sm';
-          copyBtn.textContent = 'Sao chép';
+          copyBtn.textContent = 'Sao chép chữ';
           copyBtn.onclick = async () => {
-            try {
-              await navigator.clipboard.writeText(unlockedCache.get(item.id).text);
-              showToast('Đã sao chép nội dung.');
-            } catch {
-              showToast('Không thể sao chép tự động.');
-            }
+            try { await navigator.clipboard.writeText(unlocked.text); showToast('Đã sao chép lời nhắn.'); }
+            catch { showToast('Không thể sao chép tự động.'); }
           };
           actions.appendChild(copyBtn);
+
+          appendCommonActions(actions, item);
+          right.append(pageFrame, nav, actions);
+          spread.append(left, right);
+          card.appendChild(spread);
         }
 
-        const editBtn = document.createElement('button');
-        editBtn.className = 'btn btn-soft btn-sm';
-        editBtn.textContent = 'Sửa';
-        editBtn.onclick = () => {
-          const beginEdit = (plain, pass) => {
-            editingIdEl.value = item.id;
-            senderEl.value = item.sender;
-            textEl.value = plain;
-            passEl.value = pass;
-            hintEl.value = item.hint || '';
-            formHeading.textContent = `Đang sửa hộ chiếu — ${item.sender}`;
-            formSub.textContent = 'Cập nhật thư, gợi ý hoặc passcode mới rồi lưu lại.';
-            submitBtn.textContent = 'Lưu thay đổi';
-            cancelEditBtn.style.display = 'inline-flex';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          };
-          if (unlockedCache.has(item.id)) {
-            const cached = unlockedCache.get(item.id);
-            beginEdit(cached.text, cached.passcode);
-          } else {
-            openModal({
-              title: `Xác thực sửa — ${item.sender}`,
-              desc: 'Nhập passcode hiện tại trước khi chỉnh sửa.',
-              hint: item.hint,
-              onConfirm: async (pass) => {
-                try {
-                  const plain = await decryptText(item.crypto, pass);
-                  unlockedCache.set(item.id, { text: plain, passcode: pass });
-                  closeModal();
-                  renderCards();
-                  beginEdit(plain, pass);
-                } catch {
-                  showToast('Sai passcode.');
-                }
-              }
-            });
-          }
-        };
-        actions.appendChild(editBtn);
+        cardsContainer.appendChild(card);
+      });
+    }
 
-        const delBtn = document.createElement('button');
-        delBtn.className = 'btn btn-peach btn-sm';
-        delBtn.textContent = 'Xóa';
-        delBtn.onclick = () => {
+    function appendCommonActions(actions, item) {
+      const editBtn = document.createElement('button');
+      editBtn.className = 'btn btn-soft btn-sm';
+      editBtn.textContent = 'Sửa';
+      editBtn.onclick = () => {
+        const beginEdit = (data, pass) => {
+          editingIdEl.value = item.id;
+          senderEl.value = item.sender;
+          textEl.value = data.text;
+          draftPhotos = [...(data.photos || [])];
+          renderDraftPreviews();
+          passEl.value = pass;
+          hintEl.value = item.hint || '';
+          formHeading.textContent = `Đang sửa — ${item.sender}`;
+          formSub.textContent = 'Cập nhật chữ, ảnh, gợi ý hoặc passcode mới rồi lưu lại.';
+          submitBtn.textContent = 'Lưu thay đổi';
+          cancelEditBtn.style.display = 'inline-flex';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        if (unlockedCache.has(item.id)) {
+          const cached = unlockedCache.get(item.id);
+          beginEdit(cached, cached.passcode);
+        } else {
           openModal({
-            title: `Xóa hộ chiếu — ${item.sender}`,
-            desc: 'Nhập đúng passcode để xác nhận xóa.',
+            title: `Xác thực sửa — ${item.sender}`,
+            desc: 'Nhập passcode hiện tại trước khi chỉnh sửa.',
             hint: item.hint,
             onConfirm: async (pass) => {
               try {
-                await decryptText(item.crypto, pass);
-                records = records.filter(r => r.id !== item.id);
-                unlockedCache.delete(item.id);
-                saveLocal();
-                if (hasCloud()) await cloudDelete(item.id);
+                const data = await decryptPayload(item.crypto, pass);
+                unlockedCache.set(item.id, { ...data, passcode: pass, pageIndex: 0 });
                 closeModal();
                 renderCards();
-                showToast('Đã xóa hộ chiếu.');
-              } catch {
-                showToast('Sai passcode — không thể xóa.');
-              }
+                beginEdit(data, pass);
+              } catch { showToast('Sai passcode.'); }
             }
           });
-        };
-        actions.appendChild(delBtn);
+        }
+      };
+      actions.appendChild(editBtn);
 
-        card.append(head, body, actions);
-        cardsContainer.appendChild(card);
-      }
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn btn-peach btn-sm';
+      delBtn.textContent = 'Xóa';
+      delBtn.onclick = () => {
+        openModal({
+          title: `Xóa trang — ${item.sender}`,
+          desc: 'Nhập đúng passcode để xác nhận xóa.',
+          hint: item.hint,
+          onConfirm: async (pass) => {
+            try {
+              await decryptPayload(item.crypto, pass);
+              records = records.filter(r => r.id !== item.id);
+              unlockedCache.delete(item.id);
+              saveLocal();
+              if (hasCloud()) await cloudDelete(item.id);
+              closeModal();
+              renderCards();
+              showToast('Đã xóa trang lưu bút.');
+            } catch { showToast('Sai passcode — không thể xóa.'); }
+          }
+        });
+      };
+      actions.appendChild(delBtn);
     }
 
     searchInput.addEventListener('input', renderCards);
@@ -1316,20 +1299,12 @@
     document.getElementById('lockAllBtn').addEventListener('click', () => {
       unlockedCache.clear();
       renderCards();
-      showToast('Đã khóa lại toàn bộ hộ chiếu.');
+      showToast('Đã gập khóa toàn bộ trang sổ.');
     });
 
     document.getElementById('syncNowBtn').addEventListener('click', async () => {
-      if (!hasCloud()) {
-        showToast('Chưa gắn FIREBASE_DB_URL nên đang dùng dữ liệu máy này.');
-        return;
-      }
-      try {
-        await cloudFetchAll();
-        showToast('Đã đồng bộ danh sách mới nhất.');
-      } catch {
-        showToast('Lỗi đồng bộ đám mây.');
-      }
+      try { await cloudFetchAll(); showToast('Đã đồng bộ danh sách mới nhất.'); }
+      catch { showToast('Lỗi đồng bộ đám mây.'); }
     });
 
     document.getElementById('exportBtn').addEventListener('click', () => {
@@ -1337,7 +1312,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'for-xuan-nghi-passports.json';
+      a.download = 'for-xuan-nghi-scrapbook.json';
       a.click();
       URL.revokeObjectURL(url);
       showToast('Đã xuất file JSON mã hóa.');
@@ -1361,21 +1336,15 @@
         records = sortByTimeDesc([...map.values()]);
         saveLocal();
         renderCards();
-        showToast(`Đã nhập thêm ${added} hộ chiếu.`);
-      } catch {
-        showToast('File JSON không hợp lệ.');
-      } finally {
-        e.target.value = '';
-      }
+        showToast(`Đã nhập thêm ${added} trang lưu bút.`);
+      } catch { showToast('File JSON không hợp lệ.'); }
+      finally { e.target.value = ''; }
     });
 
     renderCards();
     if (hasCloud()) {
-      setSyncBadge('Đang đồng bộ...', false);
       cloudFetchAll().catch(() => setSyncBadge('Lỗi kết nối đám mây', true));
-      setInterval(() => {
-        cloudFetchAll().catch(() => {});
-      }, 15000);
+      setInterval(() => { cloudFetchAll().catch(() => {}); }, 15000);
     }
   </script>
 </body>
